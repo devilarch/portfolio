@@ -31,7 +31,7 @@ export default function Home() {
 
       {/* Minimal Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-black/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
           <a href="#" className="flex items-center gap-2 font-mono text-sm font-semibold text-white">
             <span className="h-2 w-2 rounded-full bg-[#00ff88]" />
             <span>devilarch</span>
@@ -86,7 +86,7 @@ export default function Home() {
 
       <main className="relative z-10">
         {/* HERO SECTION */}
-        <section id="about" className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
+        <section id="about" className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-10">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left Column: Choreographed Lead -> Support -> CTAs */}
             <div className="lg:col-span-6">
@@ -195,7 +195,7 @@ export default function Home() {
         id="contact"
         className="relative z-10 border-t border-white/[0.08] bg-[#030405]/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
       >
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
               05 // Connect
