@@ -3,13 +3,21 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 interface TiltCardProps {
   children: React.ReactNode;
   accent?: "green" | "red";
   className?: string;
+  revealDelay?: number;
 }
 
-export function TiltCard({ children, accent = "green", className = "" }: TiltCardProps) {
+export function TiltCard({
+  children,
+  accent = "green",
+  className = "",
+  revealDelay = 0,
+}: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
@@ -40,13 +48,17 @@ export function TiltCard({ children, accent = "green", className = "" }: TiltCar
   };
 
   const glowColor =
-    accent === "red" ? "rgba(255, 46, 76, 0.14)" : "rgba(0, 255, 136, 0.13)";
+    accent === "red" ? "rgba(255, 46, 76, 0.16)" : "rgba(0, 255, 136, 0.14)";
 
   return (
     <motion.div
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }}
+      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.34, delay: revealDelay, ease: EASE_OUT }}
       style={
         reduceMotion
           ? undefined
@@ -56,7 +68,7 @@ export function TiltCard({ children, accent = "green", className = "" }: TiltCar
               rotateY,
             }
       }
-      className={`relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#07080a] transition-[border-color] duration-200 hover:border-white/[0.18] ${className}`}
+      className={`relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#07080a]/55 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-[border-color,background-color] duration-200 hover:border-white/[0.2] hover:bg-[#0a0c10]/65 ${className}`}
     >
       <div
         aria-hidden="true"

@@ -1,15 +1,27 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ExternalLink, GitFork, Github, Radio, Search, Star } from "lucide-react";
 import { CURATED_REPO_NAMES, FEATURED_PROJECTS, GitHubRepo, INITIAL_GITHUB_REPOS } from "@/data/portfolio";
 import { TiltCard } from "./TiltCard";
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export function ProjectsSection() {
   const [repos, setRepos] = useState<GitHubRepo[]>(INITIAL_GITHUB_REPOS);
   const [syncStatus, setSyncStatus] = useState<"syncing" | "live" | "cached">("syncing");
   const [languageFilter, setLanguageFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
+  const reduceMotion = useReducedMotion();
+
+  const headingMotion = reduceMotion
+    ? { initial: { opacity: 0 }, whileInView: { opacity: 1 }, transition: { duration: 0.2 } }
+    : {
+        initial: { opacity: 0, y: 12 },
+        whileInView: { opacity: 1, y: 0 },
+        transition: { duration: 0.34, ease: EASE_OUT },
+      };
 
   useEffect(() => {
     let cancelled = false;
@@ -78,18 +90,23 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
       {/* Featured Resume Architecture Projects */}
-      <div className="mb-8">
+      <motion.div {...headingMotion} viewport={{ once: true, amount: 0.2 }} className="mb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
           03 // Featured Systems
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
           Flagship Engineering Projects
         </h2>
-      </div>
+      </motion.div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        {FEATURED_PROJECTS.map((project) => (
-          <TiltCard key={project.title} accent={project.accent} className="flex flex-col p-6">
+        {FEATURED_PROJECTS.map((project, idx) => (
+          <TiltCard
+            key={project.title}
+            accent={project.accent}
+            revealDelay={idx * 0.04}
+            className="flex flex-col p-6"
+          >
             <div className="flex items-center justify-between gap-2">
               <span
                 className={`rounded border px-2 py-0.5 font-mono text-[11px] ${
@@ -203,6 +220,7 @@ export function ProjectsSection() {
             <TiltCard
               key={repo.name}
               accent={repo.homepage ? "green" : idx % 3 === 0 ? "red" : "green"}
+              revealDelay={Math.min(idx * 0.035, 0.14)}
               className="flex flex-col justify-between p-5"
             >
               <div>

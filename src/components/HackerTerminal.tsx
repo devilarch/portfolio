@@ -187,7 +187,7 @@ export function HackerTerminal() {
   return (
     <div
       onClick={() => inputRef.current?.focus()}
-      className="cursor-text rounded-xl border border-white/[0.1] bg-[#050608]/95 shadow-2xl shadow-black/80 backdrop-blur-sm transition-[border-color] duration-150 focus-within:border-[#00ff88]/40"
+      className="cursor-text rounded-xl border border-white/[0.1] bg-[#050608]/60 shadow-2xl shadow-black/80 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-[border-color] duration-150 focus-within:border-[#00ff88]/40"
     >
       {/* Terminal Chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-3 py-2.5 sm:px-4">

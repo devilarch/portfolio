@@ -167,8 +167,13 @@ export default function Home() {
 
           {/* Metrics Strip */}
           <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {METRICS.map((m) => (
-              <TiltCard key={m.label} accent={m.accent} className="bg-[#07080a]/90 p-5 backdrop-blur-sm">
+            {METRICS.map((m, idx) => (
+              <TiltCard
+                key={m.label}
+                accent={m.accent}
+                revealDelay={0.16 + idx * 0.035}
+                className="p-5"
+              >
                 <p
                   className={`font-mono text-2xl font-bold sm:text-3xl ${
                     m.accent === "red" ? "text-[#ff2e4c]" : "text-[#00ff88]"

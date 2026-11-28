@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Award, Briefcase, Download, GraduationCap, ShieldAlert, Terminal } from "lucide-react";
 import {
   ACHIEVEMENTS,
@@ -12,27 +13,38 @@ import {
 } from "@/data/portfolio";
 import { TiltCard } from "./TiltCard";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 export function ResumeSection() {
   const [activeSkillTab, setActiveSkillTab] = useState<string>("all");
+  const reduceMotion = useReducedMotion();
 
   const visibleCategories =
     activeSkillTab === "all"
       ? SKILL_CATEGORIES
       : SKILL_CATEGORIES.filter((c) => c.id === activeSkillTab);
 
+  const headingMotion = reduceMotion
+    ? { initial: { opacity: 0 }, whileInView: { opacity: 1 }, transition: { duration: 0.2 } }
+    : {
+        initial: { opacity: 0, y: 12 },
+        whileInView: { opacity: 1, y: 0 },
+        transition: { duration: 0.34, ease: EASE_OUT },
+      };
+
   return (
     <>
       {/* SKILLS SECTION */}
       <section id="skills" className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+          <motion.div {...headingMotion} viewport={{ once: true, amount: 0.2 }}>
             <p className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
               01 // Technical Arsenal
             </p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Skills &amp; Security Stack
             </h2>
-          </div>
+          </motion.div>
 
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Skill categories">
             <button
@@ -73,8 +85,13 @@ export function ResumeSection() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {visibleCategories.map((cat) => (
-            <TiltCard key={cat.id} accent={cat.accent} className="p-5">
+          {visibleCategories.map((cat, idx) => (
+            <TiltCard
+              key={cat.id}
+              accent={cat.accent}
+              revealDelay={Math.min(idx * 0.035, 0.14)}
+              className="p-5"
+            >
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-300">
                   {cat.label}
@@ -107,14 +124,14 @@ export function ResumeSection() {
       {/* RESUME SECTION */}
       <section id="resume" className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+          <motion.div {...headingMotion} viewport={{ once: true, amount: 0.2 }}>
             <p className="font-mono text-xs uppercase tracking-widest text-[#ff2e4c]">
               02 // Curriculum Vitae
             </p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Experience &amp; Credentials
             </h2>
-          </div>
+          </motion.div>
 
           <a
             href={PROFILE.resumeUrl}
