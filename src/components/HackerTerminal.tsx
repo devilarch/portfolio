@@ -187,7 +187,7 @@ export function HackerTerminal() {
   return (
     <div
       onClick={() => inputRef.current?.focus()}
-      className="cursor-text rounded-xl border border-white/[0.1] bg-[#050608]/60 shadow-2xl shadow-black/80 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-[border-color] duration-150 focus-within:border-[#00ff88]/40"
+      className="w-full min-w-0 max-w-full cursor-text overflow-hidden rounded-xl border border-white/[0.1] bg-[#050608]/60 shadow-2xl shadow-black/80 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-[border-color] duration-150 focus-within:border-[#00ff88]/40"
     >
       {/* Terminal Chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-3 py-2.5 sm:px-4">
@@ -277,9 +277,11 @@ export function HackerTerminal() {
         {/* Inline Shell Prompt inside the main terminal */}
         <form
           onSubmit={handleSubmit}
-          className={`flex items-center gap-2 font-mono text-xs ${currentEntry ? "mt-3" : ""}`}
+          className={`flex min-w-0 items-center gap-1.5 font-mono text-xs sm:gap-2 ${currentEntry ? "mt-3" : ""}`}
         >
-          <span className="shrink-0 text-[#ff2e4c]">root@devilarch</span>
+          <span className="shrink-0 text-[#ff2e4c]">
+            <span className="hidden sm:inline">root@</span>devilarch
+          </span>
           <span className="shrink-0 text-zinc-500">:~$</span>
           <input
             ref={inputRef}

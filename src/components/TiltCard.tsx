@@ -68,7 +68,7 @@ export function TiltCard({
               rotateY,
             }
       }
-      className={`relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#07080a]/55 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-[border-color,background-color] duration-200 hover:border-white/[0.2] hover:bg-[#0a0c10]/65 ${className}`}
+      className={`relative min-w-0 max-w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#07080a]/55 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-[border-color,background-color] duration-200 hover:border-white/[0.2] hover:bg-[#0a0c10]/65 ${className}`}
     >
       <div
         aria-hidden="true"
@@ -78,7 +78,7 @@ export function TiltCard({
           background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, ${glowColor}, transparent 70%)`,
         }}
       />
-      <div className="relative z-10 h-full">{children}</div>
+      <div className="relative z-10 h-full min-w-0">{children}</div>
     </motion.div>
   );
 }

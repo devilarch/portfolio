@@ -24,7 +24,7 @@ export default function Home() {
         };
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100">
+    <div className="min-h-screen w-full overflow-x-clip bg-black text-zinc-100">
       {/* Subtle OLED ambient grid + scroll-reactive 3D GitHub background */}
       <div className="cyber-grid pointer-events-none fixed inset-0 z-0 opacity-50" />
       <GitHubBackground3D />
@@ -86,10 +86,10 @@ export default function Home() {
 
       <main className="relative z-10">
         {/* HERO SECTION */}
-        <section id="about" className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-10">
-          <div className="grid items-start gap-10 lg:grid-cols-12">
+        <section id="about" className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:px-10">
+          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Choreographed Lead -> Support -> CTAs */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <motion.div
                 {...entrance(0, 6)}
                 className="inline-flex items-center gap-2 rounded-full border border-[#00ff88]/25 bg-[#00ff88]/[0.06] px-3 py-1 font-mono text-xs text-[#00ff88]"
@@ -160,19 +160,19 @@ export default function Home() {
             </div>
 
             {/* Right Column: Interactive Hacker Terminal floating over the 3D GitHub background */}
-            <motion.div {...entrance(0.12, 10)} className="lg:col-span-6">
+            <motion.div {...entrance(0.12, 10)} className="min-w-0 lg:col-span-6">
               <HackerTerminal />
             </motion.div>
           </div>
 
           {/* Metrics Strip */}
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {METRICS.map((m, idx) => (
               <TiltCard
                 key={m.label}
                 accent={m.accent}
                 revealDelay={0.16 + idx * 0.035}
-                className="p-5"
+                className="p-4 sm:p-5"
               >
                 <p
                   className={`font-mono text-2xl font-bold sm:text-3xl ${

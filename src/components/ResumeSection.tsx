@@ -228,8 +228,8 @@ export function ResumeSection() {
             </div>
             <ul className="mt-3 space-y-2 text-xs">
               {CERTIFICATIONS.map((cert) => (
-                <li key={cert.name} className="flex items-baseline justify-between gap-2">
-                  <span className="text-zinc-200">{cert.name}</span>
+                <li key={cert.name} className="flex min-w-0 items-baseline justify-between gap-2">
+                  <span className="min-w-0 break-words text-zinc-200">{cert.name}</span>
                   <span className="shrink-0 font-mono text-[11px] text-zinc-500">{cert.date}</span>
                 </li>
               ))}

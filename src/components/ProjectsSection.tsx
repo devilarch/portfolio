@@ -224,14 +224,14 @@ export function ProjectsSection() {
               className="flex flex-col justify-between p-5"
             >
               <div>
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-start justify-between gap-2">
                   <a
                     href={repo.html_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-2 font-mono text-sm font-semibold text-white hover:text-[#00ff88]"
+                    className="group inline-flex min-w-0 flex-1 items-center gap-2 font-mono text-sm font-semibold text-white hover:text-[#00ff88]"
                   >
-                    <Github className="h-4 w-4 text-zinc-400 group-hover:text-[#00ff88]" />
+                    <Github className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-[#00ff88]" />
                     <span className="truncate">{repo.name}</span>
                   </a>
 
@@ -253,7 +253,7 @@ export function ProjectsSection() {
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-[11px] text-zinc-500">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3 font-mono text-[11px] text-zinc-500">
                 <div className="flex items-center gap-3">
                   {repo.language ? (
                     <span className="inline-flex items-center gap-1.5 text-zinc-300">
