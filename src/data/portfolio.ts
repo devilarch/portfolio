@@ -219,6 +219,7 @@ export const ACHIEVEMENTS = [
 ];
 
 export const CURATED_REPO_NAMES = [
+  "banglorestreetfood",
   "bunny-eq",
   "wedding-wheels-co",
   "ImaGen",
@@ -228,6 +229,17 @@ export const CURATED_REPO_NAMES = [
 ] as const;
 
 export const INITIAL_GITHUB_REPOS: GitHubRepo[] = [
+  {
+    name: "banglorestreetfood",
+    description: "Bangalore street food discovery & local culinary guide web app deployed on Vercel.",
+    html_url: "https://github.com/devilarch/banglorestreetfood",
+    homepage: "https://banglorestreetfood.vercel.app",
+    language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+    pushed_at: "2026-12-04T21:07:39Z",
+    fork: false,
+  },
   {
     name: "bunny-eq",
     description:
