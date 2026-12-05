@@ -43,7 +43,7 @@ export const PROFILE = {
   phone: "+91 8084643539",
   email: "fahimahmad904@gmail.com",
   github: "https://github.com/devilarch",
-  linkedin: "https://linkedin.com/in/fahim-ahmad",
+  linkedin: "https://linkedin.com/in/fahim-ahmad-b8911621a",
   resumeUrl: "/Fahim_Ahmad_Resume.pdf",
   summary:
     "Backend developer with 1 year of professional experience building and maintaining enterprise applications, with a strong focus on application security and backend engineering. Experienced in Node.js/Express, Java/Spring Boot, REST APIs, authentication, authorization, Redis and MongoDB, with hands-on web and API penetration testing experience.",
