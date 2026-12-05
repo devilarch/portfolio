@@ -131,6 +131,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Built an abuse-prevention layer with RBAC, JWT auth, and a Redis-cached \"Safe Numbers\" allow/deny system to block spam.",
     ],
     accent: "red",
+    liveUrl: "https://otp-lkxs.onrender.com/",
   },
   {
     title: "LogicAI Backend",
@@ -157,6 +158,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Designed a responsive mobile-first interface with dynamic dark mode and adaptive table-to-card transforms.",
     ],
     accent: "green",
+    liveUrl: "https://bsefcl.vercel.app/",
   },
 ];
 
