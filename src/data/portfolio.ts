@@ -14,6 +14,7 @@ export interface FeaturedProject {
   stack: string[];
   highlights: string[];
   accent: "green" | "red";
+  liveUrl?: string;
 }
 
 export interface GitHubRepo {
@@ -104,6 +105,20 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    title: "Bangalore Street Food",
+    date: "Dec 2026",
+    summary:
+      "Full-stack geospatial street food discovery platform for Bangalore with interactive Leaflet maps, community submissions, and role-based moderation.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Leaflet", "Vitest"],
+    highlights: [
+      "Built an interactive Leaflet map explorer (MapScreen) with dedicated place pages, community spot submissions (/add), and dynamic OpenGraph/sitemap SEO.",
+      "Implemented Supabase SSR authentication, PostgreSQL migrations, and an /admin moderation workflow with super-admin RBAC seeding.",
+      "Added automated Vitest unit/component suites alongside database, mobile-readiness, and launch verification scripts.",
+    ],
+    accent: "green",
+    liveUrl: "https://banglorestreetfood.vercel.app",
+  },
   {
     title: "Resilient Notification Queue",
     date: "Dec 2025",
@@ -231,7 +246,8 @@ export const CURATED_REPO_NAMES = [
 export const INITIAL_GITHUB_REPOS: GitHubRepo[] = [
   {
     name: "banglorestreetfood",
-    description: "Bangalore street food discovery & local culinary guide web app deployed on Vercel.",
+    description:
+      "Full-stack Bangalore street food map & discovery platform built with Next.js 16, Supabase, PostgreSQL, and Leaflet.",
     html_url: "https://github.com/devilarch/banglorestreetfood",
     homepage: "https://banglorestreetfood.vercel.app",
     language: "TypeScript",

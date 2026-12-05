@@ -99,7 +99,7 @@ export function ProjectsSection() {
         </h2>
       </motion.div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {FEATURED_PROJECTS.map((project, idx) => (
           <TiltCard
             key={project.title}
@@ -117,7 +117,20 @@ export function ProjectsSection() {
               >
                 {project.date}
               </span>
-              <span className="font-mono text-[11px] text-zinc-500">ARCHITECTURE</span>
+              <div className="flex items-center gap-2">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pressable inline-flex items-center gap-1 rounded border border-[#00ff88]/30 bg-[#00ff88]/10 px-2 py-0.5 font-mono text-[10px] text-[#00ff88] hover:bg-[#00ff88]/20"
+                  >
+                    Live
+                    <ExternalLink className="h-2.5 w-2.5" />
+                  </a>
+                ) : null}
+                <span className="font-mono text-[11px] text-zinc-500">ARCHITECTURE</span>
+              </div>
             </div>
 
             <h3 className="mt-3 text-lg font-semibold text-white">{project.title}</h3>
