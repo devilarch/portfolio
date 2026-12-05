@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Award, Briefcase, Download, GraduationCap, ShieldAlert, Terminal } from "lucide-react";
+import { Award, Briefcase, GraduationCap, ShieldAlert, Terminal } from "lucide-react";
 import {
   ACHIEVEMENTS,
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
-  PROFILE,
   SKILL_CATEGORIES,
 } from "@/data/portfolio";
 import { TiltCard } from "./TiltCard";
@@ -123,7 +122,7 @@ export function ResumeSection() {
 
       {/* RESUME SECTION */}
       <section id="resume" className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8">
           <motion.div {...headingMotion} viewport={{ once: true, amount: 0.2 }}>
             <p className="font-mono text-xs uppercase tracking-widest text-[#ff2e4c]">
               02 // Curriculum Vitae
@@ -132,15 +131,6 @@ export function ResumeSection() {
               Experience &amp; Credentials
             </h2>
           </motion.div>
-
-          <a
-            href={PROFILE.resumeUrl}
-            download="Fahim_Ahmad_Resume.pdf"
-            className="pressable inline-flex w-fit items-center gap-2 rounded-lg border border-[#00ff88]/40 bg-[#00ff88]/10 px-4 py-2 font-mono text-xs font-medium text-[#00ff88] hover:bg-[#00ff88]/15"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download Resume PDF
-          </a>
         </div>
 
         {/* Experience Cards */}

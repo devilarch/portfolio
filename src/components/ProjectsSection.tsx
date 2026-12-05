@@ -95,7 +95,7 @@ export function ProjectsSection() {
           03 // Featured Systems
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          Flagship Engineering Projects
+          Projects
         </h2>
       </motion.div>
 
