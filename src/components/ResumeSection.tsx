@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Award, Briefcase, GraduationCap, ShieldAlert, Terminal } from "lucide-react";
+import { Award, Bot, Briefcase, GraduationCap, ShieldAlert, ShieldCheck, Terminal } from "lucide-react";
 import {
   ACHIEVEMENTS,
+  AUTOMATION_PILLARS,
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
@@ -41,7 +42,7 @@ export function ResumeSection() {
               01 // Technical Arsenal
             </p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Skills &amp; Security Stack
+              Skills, AI Tooling &amp; Security Stack
             </h2>
           </motion.div>
 
@@ -118,6 +119,51 @@ export function ResumeSection() {
             </TiltCard>
           ))}
         </div>
+
+        {/* Custom AI Skills & Automated Pentesting Edge */}
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          {AUTOMATION_PILLARS.map((pillar, idx) => (
+            <TiltCard
+              key={pillar.title}
+              accent={pillar.accent}
+              revealDelay={idx * 0.05}
+              className="p-6"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {pillar.accent === "red" ? (
+                    <ShieldCheck className="h-4 w-4 text-[#ff2e4c]" />
+                  ) : (
+                    <Bot className="h-4 w-4 text-[#00ff88]" />
+                  )}
+                  <h3 className="text-base font-semibold text-white">{pillar.title}</h3>
+                </div>
+                <span
+                  className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                    pillar.accent === "red"
+                      ? "border-[#ff2e4c]/30 bg-[#ff2e4c]/10 text-[#ff2e4c]"
+                      : "border-[#00ff88]/30 bg-[#00ff88]/10 text-[#00ff88]"
+                  }`}
+                >
+                  {pillar.tag}
+                </span>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">{pillar.description}</p>
+              <ul className="mt-3.5 space-y-2 text-xs leading-relaxed text-zinc-300">
+                {pillar.bullets.map((b, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span
+                      className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                        pillar.accent === "red" ? "bg-[#ff2e4c]" : "bg-[#00ff88]"
+                      }`}
+                    />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </TiltCard>
+          ))}
+        </div>
       </section>
 
       {/* RESUME SECTION */}
@@ -135,12 +181,13 @@ export function ResumeSection() {
 
         {/* Experience Cards */}
         <div className="grid gap-5 lg:grid-cols-2">
-          {EXPERIENCE.map((exp) => {
+          {EXPERIENCE.map((exp, idx) => {
             const isSecurity = exp.type === "freelance";
             return (
               <TiltCard
                 key={exp.company}
                 accent={isSecurity ? "red" : "green"}
+                revealDelay={idx * 0.05}
                 className="p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -167,8 +214,8 @@ export function ResumeSection() {
                 </div>
 
                 <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-                  {exp.highlights.map((bullet, idx) => (
-                    <li key={idx} className="flex gap-2.5">
+                  {exp.highlights.map((bullet, i) => (
+                    <li key={i} className="flex gap-2.5">
                       <span
                         className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
                           isSecurity ? "bg-[#ff2e4c]" : "bg-[#00ff88]"
@@ -194,9 +241,8 @@ export function ResumeSection() {
           })}
         </div>
 
-        {/* Education, Certifications, Achievements */}
-        <div className="mt-5 grid gap-5 lg:grid-cols-3">
-          {/* Education */}
+        {/* Education & Achievements */}
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <TiltCard accent="green" className="p-6">
             <div className="flex items-center gap-2 text-[#00ff88]">
               <GraduationCap className="h-4 w-4" />
@@ -210,24 +256,7 @@ export function ResumeSection() {
             </div>
           </TiltCard>
 
-          {/* Certifications */}
-          <TiltCard accent="green" className="p-6">
-            <div className="flex items-center gap-2 text-[#00ff88]">
-              <Terminal className="h-4 w-4" />
-              <h3 className="font-mono text-xs uppercase tracking-wider">Certifications</h3>
-            </div>
-            <ul className="mt-3 space-y-2 text-xs">
-              {CERTIFICATIONS.map((cert) => (
-                <li key={cert.name} className="flex min-w-0 items-baseline justify-between gap-2">
-                  <span className="min-w-0 break-words text-zinc-200">{cert.name}</span>
-                  <span className="shrink-0 font-mono text-[11px] text-zinc-500">{cert.date}</span>
-                </li>
-              ))}
-            </ul>
-          </TiltCard>
-
-          {/* Achievements */}
-          <TiltCard accent="red" className="p-6">
+          <TiltCard accent="red" revealDelay={0.05} className="p-6">
             <div className="flex items-center gap-2 text-[#ff2e4c]">
               <Award className="h-4 w-4" />
               <h3 className="font-mono text-xs uppercase tracking-wider">Achievements</h3>
@@ -242,6 +271,51 @@ export function ResumeSection() {
             </ul>
           </TiltCard>
         </div>
+
+        {/* Verified Certifications (Full-Width Balanced Grid) */}
+        <TiltCard accent="green" className="mt-5 p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[#00ff88]">
+              <Terminal className="h-4 w-4" />
+              <h3 className="font-mono text-xs uppercase tracking-wider">
+                Verified Certifications ({CERTIFICATIONS.length})
+              </h3>
+            </div>
+            <span className="font-mono text-[11px] text-zinc-500">
+              Microsoft · GitHub (GH-300 / GH-500) · Anthropic (CCDA / CCFA) · SAP GenAI
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {CERTIFICATIONS.map((cert) => (
+              <div
+                key={cert.name}
+                className="flex min-w-0 flex-col justify-between rounded-lg border border-white/[0.07] bg-white/[0.02] p-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p className="min-w-0 break-words text-xs font-medium leading-snug text-zinc-100">
+                    {cert.name}
+                  </p>
+                  {cert.code ? (
+                    <span
+                      className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] ${
+                        cert.accent === "red"
+                          ? "border-[#ff2e4c]/30 bg-[#ff2e4c]/10 text-[#ff2e4c]"
+                          : "border-[#00ff88]/30 bg-[#00ff88]/10 text-[#00ff88]"
+                      }`}
+                    >
+                      {cert.code}
+                    </span>
+                  ) : null}
+                </div>
+                <div className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">
+                  <span>{cert.issuer}</span>
+                  <span>{cert.date}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </TiltCard>
       </section>
     </>
   );

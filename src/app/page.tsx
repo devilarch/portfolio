@@ -95,7 +95,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2 rounded-full border border-[#00ff88]/25 bg-[#00ff88]/[0.06] px-3 py-1 font-mono text-xs text-[#00ff88]"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
-                <span>Backend Engineer &amp; AppSec Researcher</span>
+                <span>MERN/MEAN · AI Workflows · AppSec Researcher</span>
               </motion.div>
 
               <motion.h1
@@ -155,7 +155,7 @@ export default function Home() {
                   {PROFILE.location}
                 </span>
                 <span>•</span>
-                <span>Cognizant (SAP Commerce Cloud / Spring Boot)</span>
+                <span>Cognizant (MERN/MEAN &amp; AI Backend)</span>
               </motion.div>
             </div>
 
@@ -206,7 +206,7 @@ export default function Home() {
               05 // Connect
             </p>
             <h2 className="mt-1 text-xl font-semibold text-white">
-              Open to Backend &amp; Security Engineering Roles
+              Open to Full-Stack (MERN/MEAN), Backend &amp; AppSec Roles
             </h2>
             <p className="mt-1 text-sm text-zinc-400">
               {PROFILE.location} · {PROFILE.phone}

@@ -36,10 +36,26 @@ export interface SkillCategory {
   items: string[];
 }
 
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  code?: string;
+  date: string;
+  accent: "green" | "red";
+}
+
+export interface AutomationPillar {
+  title: string;
+  tag: string;
+  description: string;
+  bullets: string[];
+  accent: "green" | "red";
+}
+
 export const PROFILE = {
   name: "Fahim Ahmad",
   handle: "devilarch",
-  title: "Backend Developer & Application Security Engineer",
+  title: "Full-Stack (MERN/MEAN), AppSec & AI Systems Engineer",
   location: "Bangalore, Karnataka",
   phone: "+91 8084643539",
   email: "fahimahmad904@gmail.com",
@@ -47,7 +63,7 @@ export const PROFILE = {
   linkedin: "https://linkedin.com/in/fahim-ahmad-b8911621a",
   resumeUrl: "/Fahim_Ahmad_Resume.pdf",
   summary:
-    "Backend developer with 1 year of professional experience building and maintaining enterprise applications, with a strong focus on application security and backend engineering. Experienced in Node.js/Express, Java/Spring Boot, REST APIs, authentication, authorization, Redis and MongoDB, with hands-on web and API penetration testing experience.",
+    "Backend & Full-Stack Engineer specializing in the MERN/MEAN stack, application security, and AI-assisted engineering. I build production REST APIs, integrate LLM chatbots and agentic workflows, and author custom AI skills that automate repetitive engineering workloads and web/API pentesting—producing verified PoCs and actionable security reports with minimal false negatives.",
 };
 
 export const METRICS = [
@@ -70,9 +86,9 @@ export const METRICS = [
     accent: "green" as const,
   },
   {
-    value: "30+",
-    label: "API Vulns Patched",
-    sub: "300+ Defects Triaged",
+    value: "11+",
+    label: "Verified Certs",
+    sub: "Microsoft, GitHub & Claude",
     accent: "red" as const,
   },
 ];
@@ -80,15 +96,15 @@ export const METRICS = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "Cognizant Pvt. Ltd.",
-    role: "Programmer Analyst Trainee",
+    role: "Software Developer (MERN / MEAN & AI Integration)",
     period: "Nov 2025 – Present",
     type: "full-time",
     highlights: [
-      "Develop and maintain features on the SAP Commerce Cloud (Hybris) platform, working daily with ImpEx, FlexibleSearch, HAC, and Backoffice for catalog and storefront workflows.",
-      "Built a custom storefront end-to-end during platform implementation, applying Java and Spring Boot fundamentals to backend service development.",
-      "Collaborate in an enterprise team environment using Git and Jira to deliver and track day-to-day platform tasks.",
+      "Engineered scalable backend services and RESTful APIs in a MERN/MEAN backend team using Node.js, Express.js, MongoDB, and TypeScript, with Redis caching and JWT/RBAC authorization.",
+      "Integrated production AI chatbot and LLM-powered assistant workflows into web applications, handling streaming responses, prompt orchestration, and backend context retrieval.",
+      "Accelerated team delivery using AI-native development workflows (GitHub Copilot, Claude Code, Codex, Antigravity) alongside Git and Jira for sprint execution and code reviews.",
     ],
-    tags: ["Java", "Spring Boot", "SAP Commerce Cloud", "ImpEx", "FlexibleSearch", "Jira"],
+    tags: ["MERN / MEAN", "Node.js", "Express.js", "MongoDB", "AI Chatbot", "Redis", "TypeScript"],
   },
   {
     company: "Hireanything Ltd.",
@@ -96,11 +112,36 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Jan 2025 – Nov 2025",
     type: "freelance",
     highlights: [
-      "Performed functional, UI, and API testing across core application flows; authored and documented 200+ test cases.",
-      "Identified and reported 30+ security vulnerabilities through manual API testing, including access-control and authentication weaknesses, strengthening the application's data handling.",
-      "Logged 300+ defects with detailed reproduction steps, severity classification, and expected-vs-actual documentation, accelerating developer triage.",
+      "Executed end-to-end manual functional, UI, regression, and API testing across core user and admin flows; authored and maintained 200+ structured test cases.",
+      "Uncovered and reported 30+ security vulnerabilities via manual API & web pentesting (IDOR, broken access control, auth bypasses), hardening production data handling.",
+      "Logged 300+ defects with reproducible PoCs, severity ratings, and expected-vs-actual traces, cutting developer triage time across releases.",
     ],
-    tags: ["API Pentesting", "Burp Suite", "OWASP Top 10", "Postman", "RBAC / IDOR"],
+    tags: ["Manual QA", "API Pentesting", "Burp Suite", "OWASP Top 10", "Postman", "RBAC / IDOR"],
+  },
+];
+
+export const AUTOMATION_PILLARS: AutomationPillar[] = [
+  {
+    title: "Custom Agentic Skills & AI Engineering",
+    tag: "AI WORKFLOWS",
+    accent: "green",
+    description:
+      "I don't just prompt AI tools—I build reusable, deterministic skills across Claude Code, Codex, Antigravity, and Cursor to automate multi-step engineering workloads.",
+    bullets: [
+      "Authored custom agent skills that scaffold, test, and verify full-stack features and API contracts with consistent engineering standards.",
+      "Hands-on across Claude Code, OpenAI Codex, Antigravity, Cursor, Opencode, and GitHub Copilot (certified GH-300 & GH-500).",
+    ],
+  },
+  {
+    title: "Automated Pentesting & PoC Generation",
+    tag: "OFFENSIVE SECURITY",
+    accent: "red",
+    description:
+      "Built custom security-automation skills that combine manual pentesting intuition with agentic recon to surface real bugs with minimal false negatives.",
+    bullets: [
+      "Automates endpoint enumeration, auth/IDOR fuzzing, and payload verification to produce submission-ready reports with verified PoCs.",
+      "Grounded in real-world triage: 200+ valid vulnerabilities reported to NCIIPC and 30+ API security flaws patched in production.",
+    ],
   },
 ];
 
@@ -164,51 +205,56 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
+    id: "mern-mean",
+    label: "MERN / MEAN Stack",
+    accent: "green",
+    items: ["MongoDB", "Express.js", "React", "Next.js", "Angular", "Node.js", "TypeScript", "REST APIs"],
+  },
+  {
     id: "security",
-    label: "Security & Testing",
+    label: "Security & Pentesting",
     accent: "red",
-    items: ["Burp Suite", "Metasploit", "Postman", "OWASP Top 10", "Web & API Pentesting"],
+    items: [
+      "Burp Suite",
+      "Metasploit",
+      "OWASP Top 10",
+      "Web & API Pentesting",
+      "IDOR / RBAC Audits",
+      "Automated PoC Skills",
+    ],
   },
   {
-    id: "backend",
-    label: "Backend & Frameworks",
+    id: "ai-tools",
+    label: "AI Coding & Agents",
     accent: "green",
-    items: ["Node.js", "Express.js", "Spring Boot", "REST APIs", "BullMQ"],
+    items: [
+      "Claude Code",
+      "OpenAI Codex",
+      "Antigravity",
+      "Cursor",
+      "Opencode",
+      "GitHub Copilot",
+      "Custom Agent Skills",
+      "Azure AI & Chatbots",
+    ],
   },
   {
-    id: "languages",
-    label: "Languages",
-    accent: "green",
-    items: ["C++", "Java", "JavaScript", "TypeScript"],
+    id: "qa-testing",
+    label: "Manual & Automated QA",
+    accent: "red",
+    items: ["Manual UI & API Testing", "Test Case Design", "Regression Testing", "Postman", "Vitest", "Jira"],
   },
   {
     id: "databases",
     label: "Databases & Caching",
     accent: "green",
-    items: ["MongoDB", "Redis", "PostgreSQL"],
+    items: ["MongoDB", "PostgreSQL", "Supabase", "Redis", "BullMQ"],
   },
   {
-    id: "cloud",
-    label: "Cloud & Integrations",
-    accent: "red",
-    items: ["SAP Commerce Cloud (Hybris)", "Cloudinary", "Razorpay"],
-  },
-  {
-    id: "ai-tools",
-    label: "AI & Dev Tools",
+    id: "languages",
+    label: "Languages & Cloud",
     accent: "green",
-    items: [
-      "Azure AI",
-      "Generative AI",
-      "Agentic AI",
-      "GitHub Copilot",
-      "Claude",
-      "Git",
-      "Jira",
-      "Cursor",
-      "Claude Code",
-      "Antigravity",
-    ],
+    items: ["JavaScript", "TypeScript", "C++", "Java", "Azure", "Git", "Razorpay", "Cloudinary"],
   },
 ];
 
@@ -219,13 +265,77 @@ export const EDUCATION = {
   cgpa: "7.44",
 };
 
-export const CERTIFICATIONS = [
-  { name: "GitHub Agentic AI Developer", date: "August 2026" },
-  { name: "Security Operations Analyst Associate", date: "July 2026" },
-  { name: "Cloud and AI Security Engineer Associate", date: "July 2026" },
-  { name: "GitHub Copilot", date: "June 2026" },
-  { name: "Claude Certified Architect - Foundation", date: "June 2026" },
-  { name: "SAP Certified - SAP Generative AI Developer", date: "June 2026" },
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    name: "Microsoft Identity and Access Administrator",
+    issuer: "Microsoft",
+    date: "Aug 28, 2026",
+    accent: "red",
+  },
+  {
+    name: "Developing AI Apps and Agents on Azure",
+    issuer: "Microsoft",
+    date: "Aug 14, 2026",
+    accent: "green",
+  },
+  {
+    name: "Developing in Agentic AI Systems",
+    issuer: "Microsoft",
+    date: "Aug 9, 2026",
+    accent: "green",
+  },
+  {
+    name: "GitHub Agentic AI Developer",
+    issuer: "GitHub",
+    code: "GH-500",
+    date: "Aug 2026",
+    accent: "green",
+  },
+  {
+    name: "Microsoft Security Operations Analyst",
+    issuer: "Microsoft",
+    date: "Jul 31, 2026",
+    accent: "red",
+  },
+  {
+    name: "Implementing End-to-End Security Controls for Cloud and AI Workloads",
+    issuer: "Microsoft",
+    date: "Jul 27, 2026",
+    accent: "red",
+  },
+  {
+    name: "Microsoft Azure Fundamentals",
+    issuer: "Microsoft",
+    date: "Jul 4, 2026",
+    accent: "green",
+  },
+  {
+    name: "GitHub Copilot",
+    issuer: "GitHub",
+    code: "GH-300",
+    date: "Jun 18, 2026",
+    accent: "green",
+  },
+  {
+    name: "Claude Certified Developer Associate",
+    issuer: "Anthropic",
+    code: "CCDA",
+    date: "Jun 2026",
+    accent: "green",
+  },
+  {
+    name: "Claude Certified Architect — Foundation",
+    issuer: "Anthropic",
+    code: "CCFA",
+    date: "Jun 2026",
+    accent: "green",
+  },
+  {
+    name: "SAP Certified — SAP Generative AI Developer",
+    issuer: "SAP",
+    date: "Jun 2026",
+    accent: "green",
+  },
 ];
 
 export const ACHIEVEMENTS = [

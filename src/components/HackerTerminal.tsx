@@ -40,8 +40,8 @@ export function HackerTerminal() {
     cmd: "whoami",
     lines: [
       { text: `${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.location}`, tone: "green" },
-      { text: "Backend Developer · SAP Commerce Cloud · AppSec Researcher", tone: "default" },
-      { text: "200+ valid vulns @ NCIIPC | Top 4% TryHackMe | 500+ LeetCode", tone: "red" },
+      { text: "MERN/MEAN Engineer · AI Systems · AppSec & Pentesting", tone: "default" },
+      { text: "200+ NCIIPC Vulns | GH-300 & GH-500 | Claude CCDA & CCFA", tone: "red" },
     ],
   });
 
@@ -66,16 +66,17 @@ export function HackerTerminal() {
       lines = [
         { text: `${PROFILE.name} (@${PROFILE.handle})`, tone: "green" },
         { text: `${PROFILE.title} — ${PROFILE.location}`, tone: "default" },
-        { text: "Currently: Programmer Analyst Trainee @ Cognizant Pvt. Ltd.", tone: "muted" },
+        { text: "Currently: Software Developer (MERN/MEAN & AI) @ Cognizant Pvt. Ltd.", tone: "muted" },
       ];
     } else if (cmd === "neofetch") {
       lines = [
         { text: "devilarch@oled-terminal", tone: "green" },
         { text: "-----------------------", tone: "muted" },
         { text: `Host:     ${PROFILE.location}`, tone: "default" },
-        { text: "Role:     Backend & AppSec Engineer", tone: "default" },
-        { text: "Stack:    Java / Spring Boot / Node.js / Redis / Burp", tone: "green" },
-        { text: "Security: 200+ NCIIPC Vulns | Top 4% TryHackMe", tone: "red" },
+        { text: "Role:     MERN/MEAN · AppSec · AI Systems Engineer", tone: "default" },
+        { text: "Stack:    Node.js / Express / MongoDB / React / Angular / Redis", tone: "green" },
+        { text: "AI/Certs: Claude Code, Codex, Antigravity | GH-300/500, CCDA/CCFA", tone: "green" },
+        { text: "Security: 200+ NCIIPC Vulns | Automated PoC Skills | Top 4% THM", tone: "red" },
       ];
     } else if (cmd === "ls projects" || cmd === "ls") {
       lines = [
