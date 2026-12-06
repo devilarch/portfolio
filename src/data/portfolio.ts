@@ -100,9 +100,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Nov 2025 – Present",
     type: "full-time",
     highlights: [
-      "Reduced p95 API response time by ~35% on high-traffic endpoints by adding Redis caching and fixing redundant N+1 database calls in Node.js/Express.",
-      "Optimized slow MongoDB search and filter queries using compound indexes and lean projections, cutting search query time by ~20%.",
-      "Integrated an AI chatbot API into the backend with request validation, rate limiting, and clean error fallbacks for production reliability.",
+      "Built and maintained REST API endpoints and CRUD modules in Node.js, Express.js, and MongoDB on assigned sprint tickets, passing senior engineer code reviews.",
+      "Assisted in optimizing slow MongoDB search queries on assigned modules by adding indexes and refining filter projections during QA load checks.",
+      "Built an internal AI chatbot integration POC and automated API sanity-check scripts with Node.js/Postman to speed up pre-release regression testing.",
     ],
     tags: ["MERN / MEAN", "Node.js", "Express.js", "MongoDB", "Redis", "AI Chatbot", "TypeScript"],
   },
