@@ -87,7 +87,7 @@ export const METRICS = [
     accent: "green" as const,
   },
   {
-    value: "11+",
+    value: "10",
     label: "Verified Certs",
     sub: "Microsoft, GitHub & Claude",
     accent: "red" as const,
@@ -268,53 +268,53 @@ export const EDUCATION = {
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    name: "Microsoft Identity and Access Administrator",
+    name: "Microsoft Certified: Identity and Access Administrator Associate",
     issuer: "Microsoft",
     date: "Aug 28, 2026",
     accent: "red",
+    credentialUrl:
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/identity-and-access-administrator?tab=credentials-tab",
   },
   {
-    name: "Developing AI Apps and Agents on Azure",
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
     issuer: "Microsoft",
     date: "Aug 14, 2026",
     accent: "green",
+    credentialUrl:
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/azure-ai-apps-and-agents-developer-associate?tab=credentials-tab",
   },
   {
-    name: "Developing in Agentic AI Systems",
-    issuer: "Microsoft",
-    date: "Aug 9, 2026",
-    accent: "green",
-  },
-  {
-    name: "GitHub Agentic AI Developer",
+    name: "GitHub Certified: Agentic AI Developer",
     issuer: "GitHub",
     code: "GH-500",
-    date: "Aug 2026",
+    date: "Aug 9, 2026",
     accent: "green",
     credentialUrl:
-      "https://learn.microsoft.com/api/credentials/share/en-us/AhmadFahimCognizant-7170/302AFF2C5675E990?sharingId=94267BF0381C3445",
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/agentic-ai-developer?tab=credentials-tab",
   },
   {
-    name: "Microsoft Security Operations Analyst",
+    name: "Microsoft Certified: Security Operations Analyst Associate",
     issuer: "Microsoft",
     date: "Jul 31, 2026",
     accent: "red",
     credentialUrl:
-      "https://learn.microsoft.com/api/credentials/share/en-us/AhmadFahimCognizant-7170/46B93B5004322681?sharingId=94267BF0381C3445",
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/security-operations-analyst?tab=credentials-tab",
   },
   {
-    name: "Implementing End-to-End Security Controls for Cloud and AI Workloads",
+    name: "Microsoft Certified: Cloud and AI Security Engineer Associate",
     issuer: "Microsoft",
     date: "Jul 27, 2026",
     accent: "red",
     credentialUrl:
-      "https://learn.microsoft.com/api/credentials/share/en-us/AhmadFahimCognizant-7170/2B03876DAC1E53DD?sharingId=94267BF0381C3445",
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/cloud-and-ai-security-engineer-associate?tab=credentials-tab",
   },
   {
-    name: "Microsoft Azure Fundamentals",
+    name: "Microsoft Certified: Azure Fundamentals",
     issuer: "Microsoft",
     date: "Jul 4, 2026",
     accent: "green",
+    credentialUrl:
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/azure-fundamentals?tab=credentials-tab",
   },
   {
     name: "GitHub Copilot",
@@ -323,7 +323,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: "Jun 18, 2026",
     accent: "green",
     credentialUrl:
-      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/e580531ad09dbfeb",
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/certification/github-copilot?tab=credentials-tab",
   },
   {
     name: "Claude Certified Developer Associate",
