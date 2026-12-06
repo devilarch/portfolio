@@ -41,7 +41,7 @@ export function HackerTerminal() {
     lines: [
       { text: `${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.location}`, tone: "green" },
       { text: "MERN/MEAN Engineer · AI Systems · AppSec & Pentesting", tone: "default" },
-      { text: "200+ NCIIPC Vulns | GH-300 & GH-500 | Claude CCDA & CCFA", tone: "red" },
+      { text: "200+ NCIIPC Vulns | Top 4% TryHackMe | 500+ LeetCode", tone: "red" },
     ],
   });
 
@@ -75,8 +75,8 @@ export function HackerTerminal() {
         { text: `Host:     ${PROFILE.location}`, tone: "default" },
         { text: "Role:     MERN/MEAN · AppSec · AI Systems Engineer", tone: "default" },
         { text: "Stack:    Node.js / Express / MongoDB / React / Angular / Redis", tone: "green" },
-        { text: "AI/Certs: Claude Code, Codex, Antigravity | GH-300/500, CCDA/CCFA", tone: "green" },
-        { text: "Security: 200+ NCIIPC Vulns | Automated PoC Skills | Top 4% THM", tone: "red" },
+        { text: "Tooling:  Claude Code, Codex, Antigravity, Cursor, Burp Suite", tone: "green" },
+        { text: "Security: 200+ NCIIPC Vulns | Top 4% TryHackMe | 500+ LeetCode", tone: "red" },
       ];
     } else if (cmd === "ls projects" || cmd === "ls") {
       lines = [

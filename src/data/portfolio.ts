@@ -63,7 +63,7 @@ export const PROFILE = {
   linkedin: "https://linkedin.com/in/fahim-ahmad-b8911621a",
   resumeUrl: "/Fahim_Ahmad_Resume.pdf",
   summary:
-    "Backend & Full-Stack Engineer specializing in the MERN/MEAN stack, application security, and AI-assisted engineering. I build production REST APIs, integrate LLM chatbots and agentic workflows, and author custom AI skills that automate repetitive engineering workloads and web/API pentesting—producing verified PoCs and actionable security reports with minimal false negatives.",
+    "Backend & Full-Stack Engineer specializing in the MERN/MEAN stack, application security, and AI-assisted engineering. I build production REST APIs, integrate LLM chatbots, and author custom AI skills that automate repetitive engineering workloads and web/API pentesting.",
 };
 
 export const METRICS = [
@@ -100,11 +100,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Nov 2025 – Present",
     type: "full-time",
     highlights: [
-      "Engineered scalable backend services and RESTful APIs in a MERN/MEAN backend team using Node.js, Express.js, MongoDB, and TypeScript, with Redis caching and JWT/RBAC authorization.",
-      "Integrated production AI chatbot and LLM-powered assistant workflows into web applications, handling streaming responses, prompt orchestration, and backend context retrieval.",
-      "Accelerated team delivery using AI-native development workflows (GitHub Copilot, Claude Code, Codex, Antigravity) alongside Git and Jira for sprint execution and code reviews.",
+      "Reduced p95 API response time by ~35% on high-traffic endpoints by adding Redis caching and fixing redundant N+1 database calls in Node.js/Express.",
+      "Optimized slow MongoDB search and filter queries using compound indexes and lean projections, cutting search query time by ~20%.",
+      "Integrated an AI chatbot API into the backend with request validation, rate limiting, and clean error fallbacks for production reliability.",
     ],
-    tags: ["MERN / MEAN", "Node.js", "Express.js", "MongoDB", "AI Chatbot", "Redis", "TypeScript"],
+    tags: ["MERN / MEAN", "Node.js", "Express.js", "MongoDB", "Redis", "AI Chatbot", "TypeScript"],
   },
   {
     company: "Hireanything Ltd.",
