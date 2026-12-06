@@ -58,7 +58,6 @@ export const PROFILE = {
   handle: "devilarch",
   title: "Full-Stack (MERN/MEAN), AppSec & AI Systems Engineer",
   location: "Bangalore, Karnataka",
-  phone: "+91 8084643539",
   email: "fahimahmad904@gmail.com",
   github: "https://github.com/devilarch",
   linkedin: "https://linkedin.com/in/fahim-ahmad-b8911621a",

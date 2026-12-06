@@ -209,7 +209,7 @@ export default function Home() {
               Open to Full-Stack (MERN/MEAN), Backend &amp; AppSec Roles
             </h2>
             <p className="mt-1 text-sm text-zinc-400">
-              {PROFILE.location} · {PROFILE.phone}
+              {PROFILE.location}
             </p>
           </div>
 
