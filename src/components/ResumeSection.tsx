@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Award, Bot, Briefcase, GraduationCap, ShieldAlert, ShieldCheck, Terminal } from "lucide-react";
+import { Award, Bot, Briefcase, ExternalLink, GraduationCap, ShieldAlert, ShieldCheck, Terminal } from "lucide-react";
 import {
   ACHIEVEMENTS,
   AUTOMATION_PILLARS,
@@ -309,8 +309,20 @@ export function ResumeSection() {
                   ) : null}
                 </div>
                 <div className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">
-                  <span>{cert.issuer}</span>
-                  <span>{cert.date}</span>
+                  <span>
+                    {cert.issuer} · {cert.date}
+                  </span>
+                  {cert.credentialUrl ? (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="pressable inline-flex shrink-0 items-center gap-1 rounded border border-[#00ff88]/25 bg-[#00ff88]/[0.06] px-2 py-0.5 text-[10px] text-[#00ff88] hover:bg-[#00ff88]/15"
+                    >
+                      Verify
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  ) : null}
                 </div>
               </div>
             ))}

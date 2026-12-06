@@ -42,6 +42,7 @@ export interface CertificationItem {
   code?: string;
   date: string;
   accent: "green" | "red";
+  credentialUrl?: string;
 }
 
 export interface AutomationPillar {
@@ -290,18 +291,24 @@ export const CERTIFICATIONS: CertificationItem[] = [
     code: "GH-500",
     date: "Aug 2026",
     accent: "green",
+    credentialUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/AhmadFahimCognizant-7170/302AFF2C5675E990?sharingId=94267BF0381C3445",
   },
   {
     name: "Microsoft Security Operations Analyst",
     issuer: "Microsoft",
     date: "Jul 31, 2026",
     accent: "red",
+    credentialUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/AhmadFahimCognizant-7170/46B93B5004322681?sharingId=94267BF0381C3445",
   },
   {
     name: "Implementing End-to-End Security Controls for Cloud and AI Workloads",
     issuer: "Microsoft",
     date: "Jul 27, 2026",
     accent: "red",
+    credentialUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/AhmadFahimCognizant-7170/2B03876DAC1E53DD?sharingId=94267BF0381C3445",
   },
   {
     name: "Microsoft Azure Fundamentals",
@@ -315,6 +322,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     code: "GH-300",
     date: "Jun 18, 2026",
     accent: "green",
+    credentialUrl:
+      "https://learn.microsoft.com/en-us/users/ahmadfahimcognizant-7170/credentials/e580531ad09dbfeb",
   },
   {
     name: "Claude Certified Developer Associate",
@@ -329,12 +338,15 @@ export const CERTIFICATIONS: CertificationItem[] = [
     code: "CCFA",
     date: "Jun 2026",
     accent: "green",
+    credentialUrl: "https://verify.skilljar.com/c/atks42c7d9f5",
   },
   {
     name: "SAP Certified — SAP Generative AI Developer",
     issuer: "SAP",
     date: "Jun 2026",
     accent: "green",
+    credentialUrl:
+      "https://www.credly.com/badges/4389b687-b50c-4fca-aeab-df6bea862d74/public_url",
   },
 ];
 
